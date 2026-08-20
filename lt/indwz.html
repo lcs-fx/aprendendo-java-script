@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lista de Tarefas</title>
+
+    <style>
+        .container-tarefa {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+        }
+
+        .card-tarefa {
+            background-color: rgb(255, 234, 0);
+            color: orangered;
+            margin: 10px;
+            padding: 10px;
+            border: 1px solid orangered;
+            border-radius: 5px;
+            overflow: auto;
+            width: 20%;
+            height: 100px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Lista de Tarefas</h1>
+
+    <button onclick="adicionarTarefa()">Adicionar Tarefa</button>
+
+    <div class="container-tarefa" id="tarefas"></div>
+
+    <script>
+        const div_tarefas = document.getElementById('tarefas');
+
+        function adicionarTarefa() {
+
+            const card = document.createElement('p');
+
+            const texto = prompt('Digite um texto para a tarefa:');
+
+            card.innerHTML = texto !== '' && texto !== null
+                ? texto
+                : 'Tarefa Padrão';
+
+            card.setAttribute('class', 'card-tarefa');
+
+            div_tarefas.append(card);
+        }
+    </script>
+
+</body>
+</html>
